@@ -146,7 +146,6 @@ bool BMP280::begin() {
     // provjera ID Chipa
     uint8_t chipId = readRegister(BMP280_REG_CHIP_ID);
     if (chipId != BMP280_CHIP_ID) {
-        // Try alternative address
         _address = 0x77;
         chipId = readRegister(BMP280_REG_CHIP_ID);
         if (chipId != BMP280_CHIP_ID) {
@@ -293,3 +292,4 @@ bool BMP280::readTemperaturePressure(float &temperature, float &pressure) {
     return !isnan(temperature) && !isnan(pressure);
 
 }
+
