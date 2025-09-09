@@ -143,14 +143,14 @@ BMP280::BMP280() {
 bool BMP280::begin() {
     Wire.begin();
     
-    // Check chip ID
+    // provjera ID Chipa
     uint8_t chipId = readRegister(BMP280_REG_CHIP_ID);
     if (chipId != BMP280_CHIP_ID) {
         // Try alternative address
         _address = 0x77;
         chipId = readRegister(BMP280_REG_CHIP_ID);
         if (chipId != BMP280_CHIP_ID) {
-            _address = BMP280_ADDRESS; // reset to default
+            _address = BMP280_ADDRESS; // reset na default
             return false;
         }
     }
@@ -291,4 +291,5 @@ bool BMP280::readTemperaturePressure(float &temperature, float &pressure) {
     pressure = readPressure();
     
     return !isnan(temperature) && !isnan(pressure);
+
 }
